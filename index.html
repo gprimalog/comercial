@@ -36,10 +36,12 @@
   window.addEventListener('message', ev => {
     if (!/\.googleusercontent\.com$/.test(new URL(ev.origin).hostname)) return; // só aceita do painel
     const d = ev.data || {};
+    ok = true; document.getElementById('fb').style.display = 'none'; // painel abriu: sem botão
     if (!('gpTk' in d)) return;
     try { if (d.gpTk && /^[A-Za-z0-9_.-]{20,400}$/.test(d.gpTk)) localStorage.setItem(K, d.gpTk); else localStorage.removeItem(K); } catch (e) {}
   });
-  setTimeout(() => { document.getElementById('fb').style.display = 'block'; }, 20000);
+  let ok = false; // botão só aparece se o painel NÃO abrir em 20 s
+  setTimeout(() => { if (!ok) document.getElementById('fb').style.display = 'block'; }, 20000);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
