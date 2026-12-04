@@ -1,0 +1,17 @@
+{
+  "name": "GPrima · Desempenho Comercial",
+  "short_name": "GPrima Comercial",
+  "description": "Painel de metas, faturamento e margem do Grupo Prima Logística.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0B1524",
+  "theme_color": "#0B1524",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icones/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

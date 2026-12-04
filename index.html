@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GPrima · Desempenho Comercial</title>
+<meta name="description" content="Painel de metas, faturamento e margem do Grupo Prima Logística.">
+<meta name="theme-color" content="#0B1524">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="32x32" href="icones/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="icones/favicon-48.png">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GPrima Comercial">
+<style>
+  html,body{margin:0;height:100%;background:#0B1524;overflow:hidden}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box;background:#0B1524}
+  #aviso{display:none;position:fixed;inset:0;align-items:center;justify-content:center;flex-direction:column;gap:14px;color:#EEF3FA;font:15px 'Segoe UI',Arial,sans-serif;text-align:center;padding:24px}
+  #aviso a{background:linear-gradient(135deg,#00C98D,#00A3FF);color:#06121F;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<!-- ⚠️ Troque pelo link do App da Web (Implantar → Gerenciar implantações → URL que termina em /exec) -->
+<iframe id="app" title="GPrima Comercial" allow="clipboard-write" src="https://script.google.com/macros/s/AKfycbyAfYCTDZsgSMz0lbToBM9SEy3fEnwc-8TQJPbsxAmqaT6soFQs_i-LVBf6nmr9gwS3/exec"></iframe>
+<div id="aviso">
+  <div>Não foi possível abrir o painel aqui.</div>
+  <a id="direto" target="_top">Abrir o painel</a>
+</div>
+<script>
+  // Se o navegador bloquear o painel dentro da página, oferece abrir direto.
+  const f = document.getElementById('app');
+  document.getElementById('direto').href = f.src;
+  let carregou = false;
+  f.addEventListener('load', () => { carregou = true; });
+  setTimeout(() => { if (!carregou) { f.style.display = 'none'; document.getElementById('aviso').style.display = 'flex'; } }, 20000);
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
